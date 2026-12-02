@@ -39,7 +39,7 @@ class GradePage extends StatelessWidget {
   Widget build(BuildContext context) {
     final avg = average(items);
     return Scaffold(
-      appBar: AppBar(title: const Text('Lab L2 · 6612345')),
+      appBar: AppBar(title: const Text('Lab L2 · 67116368')),
       body: Padding(
         padding: const EdgeInsets.all(16),
         child: Column(
@@ -67,22 +67,24 @@ class ResultCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Card(
-  child: Padding(
-    padding: const EdgeInsets.all(16),
-    child: Row(
-      children: [
-        CircleAvatar(child: Text(student.grade)),
-        const SizedBox(width: 16),
-        Expanded(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(student.displayName),
-              Text('Score: ${student.score.toStringAsFixed(1)}'),
-            ],
-          ),
+      child: Padding(
+        padding: const EdgeInsets.all(16),
+        child: Row(
+          children: [
+            CircleAvatar(child: Text(student.grade)),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(student.displayName),
+                  Text('Score: ${student.score.toStringAsFixed(1)}'),
+                ],
+              ),
+            ),
+            const SizedBox(width: 16),
+          ],
         ),
-      ],
-    ),
-  ),
-);
+      ),
+    );
+  }
+}
