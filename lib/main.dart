@@ -50,7 +50,22 @@ class GradePage extends StatelessWidget {
               ' · ${gradeFor(avg)}',
             ),
             const SizedBox(height: 16),
-            for (final s in items) ResultCard(student: s),
+            Expanded(
+              child: LayoutBuilder(
+                builder: (context, box) {
+                  final cards = [
+                    for (final s in items) ResultCard(student: s),
+                  ];
+                  if (box.maxWidth > breakpoint) {
+                    return Row(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [for (final c in cards) Expanded(child: c)],
+                    );
+                  }
+                  return Column(children: cards);
+                },
+              ),
+            ),
           ],
         ),
       ),
@@ -72,6 +87,7 @@ class ResultCard extends StatelessWidget {
         child: Row(
           children: [
             CircleAvatar(child: Text(student.grade)),
+            const SizedBox(width: 16),
             Expanded(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
